@@ -18,7 +18,7 @@ jobs:
             https://www.sellingpelicanbay.com/ \
             https://www.sellingpelicanbay.com/.well-known/ic-domains \
             https://sellingpelicanbay.com/; do
-            code=$(curl -sS -L -o /tmp/body -w '%{http_code}' --max-time 30 "$url" || echo 000)
+            code=$(curl -sS -L -o /tmp/body -w '%{http_code}' --max-time 30 "$url") || true
             echo "$url -> $code"
             if [ "$code" != "200" ]; then
               echo "::error::$url returned $code"
