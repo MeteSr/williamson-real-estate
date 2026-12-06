@@ -2,11 +2,19 @@
 import { motion } from 'framer-motion'
 import { MARKET } from '@/lib/marketData'
 
-const stats = [
-  { label: 'Active Listings',    value: String(MARKET.activeListings) },
-  { label: 'Median Sale Price',  value: `$${(MARKET.medianSalePrice / 1000).toFixed(0)}K`, note: `▼ ${Math.abs(MARKET.yoyChangePct)}% YoY` },
-  { label: 'Median List Price',  value: `$${(MARKET.medianListPrice / 1000).toFixed(0)}K` },
-  { label: 'Avg Days on Market', value: String(MARKET.avgDaysOnMarket) },
+const yoy = MARKET.yoyChangePct
+const area = MARKET.listingsArea
+
+const stats: { label: string; value: string; note?: string; tone?: string }[] = [
+  {
+    label: 'Median Sale Price',
+    value: `$${(MARKET.medianSalePrice / 1000).toFixed(0)}K`,
+    note: yoy === null ? `${MARKET.salesCount} Pelican Bay sales` : `${yoy >= 0 ? '▲' : '▼'} ${Math.abs(yoy)}% YoY`,
+    tone: yoy === null ? 'text-gray-500' : yoy >= 0 ? 'text-green-600' : 'text-red-500',
+  },
+  { label: `Active Listings (${area})`,       value: String(MARKET.activeListings) },
+  { label: `Median List Price (${area})`,     value: `$${(MARKET.medianListPrice / 1000).toFixed(0)}K` },
+  { label: `Median Days on Market (${area})`, value: String(MARKET.medianDaysOnMarket) },
 ]
 
 export default function MarketSnapshot() {
@@ -19,7 +27,12 @@ export default function MarketSnapshot() {
             <div>
               <p className="text-teal text-xs font-semibold tracking-widest uppercase mb-2">Market Data</p>
               <h2 className="text-3xl font-extrabold text-navy">Pelican Bay Market Snapshot</h2>
-              <p className="text-gray-400 text-sm mt-1">Updated {MARKET.asOf} · Source: Redfin</p>
+              <p className="text-gray-400 text-sm mt-1">
+                Sales: Pelican Bay, {MARKET.salesPeriod} · Volusia County Property Appraiser
+              </p>
+              <p className="text-gray-400 text-sm">
+                Listings: {area}, {MARKET.listingsMonth} · Realtor.com Economic Research
+              </p>
             </div>
             <a href="#contact" className="text-teal text-sm font-semibold hover:underline hidden sm:block">View Full Report →</a>
           </div>
@@ -36,7 +49,7 @@ export default function MarketSnapshot() {
               >
                 <p className="text-gray-400 text-xs mb-2">{s.label}</p>
                 <p className="text-3xl font-extrabold text-navy mb-1">{s.value}</p>
-                {s.note && <p className="text-xs font-semibold text-red-500">{s.note}</p>}
+                {s.note && <p className={`text-xs font-semibold ${s.tone}`}>{s.note}</p>}
               </motion.div>
             ))}
           </div>
