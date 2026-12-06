@@ -1,0 +1,17 @@
+name: Probe GIS (temporary)
+on:
+  push:
+    branches: [claude/project-thread-kyax6b]
+    paths: [.github/workflows/probe-gis.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for s in Open_Data/Open_Data_1 Open_Data/Open_Data_2 Open_Data/Open_Data_3; do
+            for t in MapServer; do
+              echo "== $s/$t"
+              curl -sS --max-time 60 "https://maps5.vcgov.org/arcgis/rest/services/$s/$t/layers?f=json" | python3 -c 'import json,sys; d=json.load(sys.stdin); [print(l["id"], l["name"], l.get("geometryType"), ",".join(f["name"] for f in (l.get("fields") or []))[:300]) for l in d.get("layers",[])]' || true
+            done
+          done
+          curl -sS --max-time 60 "https://maps5.vcgov.org/arcgis/rest/services?f=json" | head -c 3000
