@@ -2,16 +2,24 @@ name: Probe GIS (temporary)
 on:
   push:
     branches: [claude/project-thread-kyax6b]
-    paths: [.github/workflows/probe-gis.yml]
+    paths: [.github/workflows/probe-gis.yml, scripts/build-pelican-bay-boundary.py]
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          B=https://maps5.vcgov.org/arcgis/rest/services/Open_Data
-          q() { curl -sS --max-time 120 -G "$1/query" --data-urlencode "where=$2" --data-urlencode "outFields=$3" --data-urlencode returnGeometry=false --data-urlencode returnDistinctValues=true --data-urlencode f=json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("error")); [print(f["attributes"]) for f in d.get("features",[])]' | head -${4:-80}; }
-          echo "== communities"; q $B/Open_Data_1/MapServer/32 "1=1" COMMUNITY 200 | tr '\n' ';'; echo
-          echo "== nbhd for pelican-ish"; q $B/Open_Data_3/MapServer/34 "ZIP1='32119' AND (ALT_ID LIKE '5235%' OR ALT_ID LIKE '5236%' OR ALT_ID LIKE '6201%' OR ALT_ID LIKE '6202%')" "NBHD,NBHD_DESC,SUBDIVISION,SUBNUM" 200
-          echo "== nbhd like pelican"; q $B/Open_Data_3/MapServer/34 "NBHD_DESC LIKE '%PELICAN%' OR SUBDIVISION LIKE '%PELICAN%'" "NBHD,NBHD_DESC,SUBDIVISION,ZIP1" 100
-          echo "== hoa"; q $B/Open_Data_3/MapServer/2 "COR_NAME LIKE '%PELICAN BAY%'" "COR_NAME,COR_STATUS" 30
-          echo "== centroid fields"; curl -sS "$B/Open_Data_3/MapServer/37?f=json" | python3 -c 'import json,sys; d=json.load(sys.stdin); print([f["name"] for f in d["fields"]]); print(d.get("maxRecordCount"))'
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely && python3 scripts/build-pelican-bay-boundary.py
+      - name: Check key match between sales and centroid layer
+        run: |
+          curl -sS -G "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_3/MapServer/37/query" \
+            --data-urlencode "where=AltKey=3256751" --data-urlencode "outFields=AltKey,FullPID,Address_Full,POINT_X_WGS84,POINT_Y_WGS84,Res_Total_SQFT,PC_Desc" \
+            --data-urlencode returnGeometry=false --data-urlencode f=json | head -c 1500; echo
+      - name: Commit boundary
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/lib/pelicanBayBoundary.json
+          git commit -m "chore: generate Pelican Bay boundary" || exit 0
+          git push
