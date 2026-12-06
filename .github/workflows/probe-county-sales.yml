@@ -1,0 +1,20 @@
+name: Probe county sales (temporary)
+on:
+  push:
+    branches: [claude/project-thread-kyax6b]
+    paths: [.github/workflows/probe-county-sales.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -x
+          U='https://vcpa.vcgov.org/download/sales/?taxdist=all&month=202610'
+          curl -sSL -A 'Mozilla/5.0' -o page.html -w '%{http_code} %{size_download}\n' "$U"
+          grep -io '[^"]*csv[^"]*' page.html | sort -u | head -20
+          grep -io 'PELICAN BAY[^<]*' page.html | head -10
+          grep -o '<script[^>]*src="[^"]*"' page.html | head
+          grep -io 'ajax[^;]*' page.html | head -10
+          grep -io 'fetch([^)]*' page.html | head -10
+          grep -io 'url *: *[^,]*' page.html | head -10
+          sed -n '1,400p' page.html | grep -iv '^\s*$' | tail -150
