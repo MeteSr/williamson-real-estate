@@ -14,7 +14,7 @@ function fmt(n: number) {
 
 export default function Hero() {
   const STEP = 25000
-  const [price, setPrice] = useState(Math.round(MARKET.medianListPrice / STEP) * STEP)
+  const [price, setPrice] = useState(Math.round(MARKET.medianSalePrice / STEP) * STEP)
   const [buyToggle, setBuyToggle] = useState(false)
 
   const traditional = price * TRADITIONAL

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds src/lib/pelicanBayBoundary.json, the Pelican Bay geofence.
+"""Builds data/pelican-bay-boundary.geojson, the Pelican Bay geofence.
 
 The boundary is the outline of every parcel in the recorded Pelican Bay plats
 (Volusia County GIS "Parcels" layer, selected by subdivision number), plus the
@@ -15,7 +15,7 @@ from shapely.geometry import MultiPolygon, Polygon, mapping, shape
 from shapely.ops import unary_union
 
 BASE = "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_3/MapServer"
-OUT = os.path.join(os.path.dirname(__file__), "..", "src", "lib", "pelicanBayBoundary.json")
+OUT = os.path.join(os.path.dirname(__file__), "..", "data", "pelican-bay-boundary.geojson")
 
 # County subdivision numbers (section/township/range + plat) of the Pelican Bay plats,
 # from the property appraiser's neighborhood names (PELICAN BAY PH..., CYPRESS COVE @

@@ -2,7 +2,7 @@ name: Probe GIS (temporary)
 on:
   push:
     branches: [claude/project-thread-kyax6b]
-    paths: [.github/workflows/probe-gis.yml, scripts/build-pelican-bay-boundary.py]
+    paths: [.github/workflows/probe-gis.yml, scripts/update-market-data.mjs]
 permissions:
   contents: write
 jobs:
@@ -10,16 +10,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q shapely && python3 scripts/build-pelican-bay-boundary.py
-      - name: Check key match between sales and centroid layer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/update-market-data.mjs
+      - name: Streets inside vs just outside the boundary
         run: |
-          curl -sS -G "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_3/MapServer/37/query" \
-            --data-urlencode "where=AltKey=3256751" --data-urlencode "outFields=AltKey,FullPID,Address_Full,POINT_X_WGS84,POINT_Y_WGS84,Res_Total_SQFT,PC_Desc" \
-            --data-urlencode returnGeometry=false --data-urlencode f=json | head -c 1500; echo
-      - name: Commit boundary
+          cat > /tmp/streets.mjs <<'EOF'
+          import fs from 'node:fs'
+          const g = JSON.parse(fs.readFileSync('data/pelican-bay-boundary.geojson','utf8')).geometry
+          const ring = g.coordinates[0]
+          const inR=(x,y)=>{let o=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[a,b]=ring[i],[c,d]=ring[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)o=!o}return o}
+          const xs=ring.map(p=>p[0]), ys=ring.map(p=>p[1]); const pad=0.004
+          const env={xmin:Math.min(...xs)-pad,ymin:Math.min(...ys)-pad,xmax:Math.max(...xs)+pad,ymax:Math.max(...ys)+pad,spatialReference:{wkid:4326}}
+          const inside=new Map(), outside=new Map()
+          for(let off=0;;off+=2000){
+            const p=new URLSearchParams({where:'1=1',geometry:JSON.stringify(env),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'Address_Full,POINT_X_WGS84,POINT_Y_WGS84,PC_Desc',returnGeometry:'false',orderByFields:'OBJECTID',resultOffset:String(off),resultRecordCount:'2000',f:'json'})
+            const d=await (await fetch('https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_3/MapServer/37/query?'+p)).json()
+            for(const {attributes:a} of d.features){const st=(a.Address_Full||'').replace(/^[^ ]*\d[^ ]* /,'').trim(); if(!st)continue; const m=inR(a.POINT_X_WGS84,a.POINT_Y_WGS84)?inside:outside; m.set(st,(m.get(st)||0)+1)}
+            if(!d.exceededTransferLimit&&d.features.length<2000)break
+          }
+          console.log('INSIDE:', [...inside].sort().map(([s,n])=>`${s}(${n})`).join(', '))
+          console.log('MIXED (street has parcels on both sides):', [...inside.keys()].filter(s=>outside.has(s)).map(s=>`${s} in=${inside.get(s)} out=${outside.get(s)}`).join(', '))
+          EOF
+          node /tmp/streets.mjs
+      - name: Commit generated data back to this branch
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/lib/pelicanBayBoundary.json
-          git commit -m "chore: generate Pelican Bay boundary" || exit 0
+          git add src/lib/marketData.ts src/lib/pelicanBaySales.json
+          git commit -m "chore: regenerate Pelican Bay market data (geofenced)" || exit 0
           git push
