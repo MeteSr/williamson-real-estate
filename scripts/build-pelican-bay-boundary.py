@@ -51,9 +51,10 @@ golf = query(34, "NBHD_DESC LIKE 'GOLF COURSE--PELICAN BAY%'", "ALT_ID,NBHD_DESC
 print("plat parcels:", len(parcels), "golf parcels:", len(golf))
 
 shapes = [shape(f["geometry"]).buffer(0) for f in parcels + golf if f.get("geometry")]
-# Close the gaps left by streets and canals (~0.0004 deg = ~40 m), then shrink back.
+# Close the gaps left by streets and canals (~0.0004 deg = ~40 m), then shrink back
+# to ~10 m outside the outer parcel lines so edge lots stay inside the fence.
 d = 0.0004
-merged = unary_union([s.buffer(d) for s in shapes]).buffer(-d)
+merged = unary_union([s.buffer(d) for s in shapes]).buffer(-d + 0.0001)
 polys = list(merged.geoms) if isinstance(merged, MultiPolygon) else [merged]
 # Keep the real pieces (drop slivers) and fill interior holes.
 polys = [Polygon(p.exterior).simplify(0.00003) for p in polys if p.area > 1e-6]

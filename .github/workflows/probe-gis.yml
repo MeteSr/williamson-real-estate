@@ -2,7 +2,7 @@ name: Probe GIS (temporary)
 on:
   push:
     branches: [claude/project-thread-kyax6b]
-    paths: [.github/workflows/probe-gis.yml, scripts/update-market-data.mjs]
+    paths: [.github/workflows/probe-gis.yml, scripts/update-market-data.mjs, scripts/build-pelican-bay-boundary.py]
 permissions:
   contents: write
 jobs:
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: pip install -q shapely && python3 scripts/build-pelican-bay-boundary.py
       - run: node scripts/update-market-data.mjs
       - name: Streets inside vs just outside the boundary
         run: |
@@ -31,6 +32,7 @@ jobs:
             if(!d.exceededTransferLimit&&d.features.length<2000)break
           }
           console.log('INSIDE:', [...inside].sort().map(([s,n])=>`${s}(${n})`).join(', '))
+          for(const [s,n] of outside) if(n<=8 && /CT|CIR|WAY|DR|LN/.test(s)) {} 
           console.log('MIXED (street has parcels on both sides):', [...inside.keys()].filter(s=>outside.has(s)).map(s=>`${s} in=${inside.get(s)} out=${outside.get(s)}`).join(', '))
           EOF
           node /tmp/streets.mjs
@@ -38,6 +40,6 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/lib/marketData.ts src/lib/pelicanBaySales.json
+          git add data/pelican-bay-boundary.geojson src/lib/marketData.ts src/lib/pelicanBaySales.json
           git commit -m "chore: regenerate Pelican Bay market data (geofenced)" || exit 0
           git push
