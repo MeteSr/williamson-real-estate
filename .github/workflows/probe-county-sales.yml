@@ -8,10 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for m in 202611 202610 202609; do
+          for m in 202611 202610 202609 202608 202607 202606 202605 202604 202603 202602 202601 202512 202511 202510; do
             curl -sS -A 'Mozilla/5.0' -H 'Accept: text/csv' -X POST https://vcpa.vcgov.org/api/download/sales-extract-export \
-              --data-urlencode taxdist=all --data-urlencode salemonth=$m --data-urlencode filter=1 -o s$m.csv -w "$m %{http_code} %{size_download}\n"
-            head -2 s$m.csv
-            grep -c . s$m.csv
+              --data-urlencode taxdist=all --data-urlencode salemonth=$m --data-urlencode filter=0 -o s$m.csv -w "$m %{http_code} %{size_download}\n"
           done
-          cat s2026*.csv | grep '32119' | sort -t, -k7 | head -300
+          python3 - <<'PY'
+          import csv,glob,re,collections
+          c=collections.Counter()
+          for f in glob.glob('s*.csv'):
+              for r in csv.DictReader(open(f)):
+                  if r['ZIP']!='32119': continue
+                  a=r['ALT_ID']
+                  if not (a.startswith('5235') or a.startswith('5236') or a.startswith('62')): continue
+                  st=re.sub(r'^[A-Z0-9 ]*?-','',r['SITUS'].split(',')[0])
+                  st=re.sub(r'^(UT |UNIT )?\S+ ','',st) if re.match(r'^(UT |UNIT )?\S*\d',st) else st
+                  c[(a[:6],st,r['PC_DESC'])]+=1
+          for k,v in sorted(c.items()): print(k,v)
+          PY
