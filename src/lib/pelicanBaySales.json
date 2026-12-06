@@ -1,387 +1,442 @@
 [
   {
-    "parcel": "5235071B2120",
+    "altKey": "5150631",
     "saleDate": "2026-04-02",
     "recordMonth": "202605",
     "price": 220000,
+    "sqft": 1562,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "523603000190",
+    "altKey": "3252039",
     "saleDate": "2026-04-23",
     "recordMonth": "202605",
     "price": 275000,
+    "sqft": 2671,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523610010030",
+    "altKey": "3258444",
     "saleDate": "2026-04-27",
     "recordMonth": "202605",
     "price": 300000,
+    "sqft": 1813,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523610130040",
+    "altKey": "3259017",
     "saleDate": "2026-04-27",
     "recordMonth": "202605",
     "price": 225000,
+    "sqft": 1484,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523616001000",
+    "altKey": "4732403",
     "saleDate": "2026-04-27",
     "recordMonth": "202605",
     "price": 260000,
+    "sqft": 2072,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523607000190",
+    "altKey": "3254376",
     "saleDate": "2026-04-30",
     "recordMonth": "202605",
     "price": 300000,
+    "sqft": 1678,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523608041343",
+    "altKey": "4093397",
     "saleDate": "2026-05-05",
     "recordMonth": "202605",
     "price": 151000,
+    "sqft": 1106,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "523616000610",
+    "altKey": "4731989",
     "saleDate": "2026-05-05",
     "recordMonth": "202605",
     "price": 226000,
+    "sqft": 1244,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523605080030",
+    "altKey": "3253892",
     "saleDate": "2026-05-07",
     "recordMonth": "202605",
     "price": 195000,
+    "sqft": 1075,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523612000030",
+    "altKey": "3260791",
     "saleDate": "2026-05-07",
     "recordMonth": "202605",
     "price": 330000,
+    "sqft": 1712,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523608041333",
+    "altKey": "4093354",
     "saleDate": "2026-05-08",
     "recordMonth": "202605",
     "price": 196500,
+    "sqft": 1242,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "523620000300",
+    "altKey": "6671532",
     "saleDate": "2026-05-13",
     "recordMonth": "202605",
     "price": 260000,
+    "sqft": 1657,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523616000660",
+    "altKey": "4732039",
     "saleDate": "2026-05-14",
     "recordMonth": "202605",
     "price": 249000,
+    "sqft": 1375,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523608041262",
+    "altKey": "4093184",
     "saleDate": "2026-05-15",
     "recordMonth": "202605",
     "price": 165000,
+    "sqft": 1237,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "523607000840",
+    "altKey": "3255020",
     "saleDate": "2026-05-18",
     "recordMonth": "202605",
     "price": 274900,
+    "sqft": 1637,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "62010201119I",
+    "altKey": "4630007",
     "saleDate": "2026-05-24",
     "recordMonth": "202606",
     "price": 211000,
+    "sqft": 1527,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "52350400007B",
+    "altKey": "4552936",
     "saleDate": "2026-06-04",
     "recordMonth": "202606",
     "price": 350000,
+    "sqft": 1914,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523620000190",
+    "altKey": "6671427",
     "saleDate": "2026-06-05",
     "recordMonth": "202606",
     "price": 265000,
+    "sqft": 1942,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523620000120",
+    "altKey": "6671354",
     "saleDate": "2026-06-08",
     "recordMonth": "202606",
     "price": 265000,
+    "sqft": 1850,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523610090060",
+    "altKey": "3258851",
     "saleDate": "2026-06-13",
     "recordMonth": "202606",
     "price": 255000,
+    "sqft": 1484,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523510000620",
+    "altKey": "5713024",
     "saleDate": "2026-06-18",
     "recordMonth": "202606",
     "price": 313500,
+    "sqft": 1476,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523605010040",
+    "altKey": "3253621",
     "saleDate": "2026-06-22",
     "recordMonth": "202606",
     "price": 230000,
+    "sqft": 1520,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "620102013400",
+    "altKey": "4712437",
     "saleDate": "2026-06-24",
     "recordMonth": "202606",
     "price": 162500,
+    "sqft": 1093,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "523604000750",
+    "altKey": "3253175",
     "saleDate": "2026-06-30",
     "recordMonth": "202607",
     "price": 334900,
+    "sqft": 2086,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523609000500",
+    "altKey": "3257219",
     "saleDate": "2026-07-08",
     "recordMonth": "202607",
     "price": 590000,
+    "sqft": 3700,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523604000600",
+    "altKey": "3253027",
     "saleDate": "2026-07-09",
     "recordMonth": "202608",
     "price": 285000,
+    "sqft": 1712,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "620102012280",
+    "altKey": "4711937",
     "saleDate": "2026-07-10",
     "recordMonth": "202607",
     "price": 175000,
+    "sqft": 1189,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "620103000350",
+    "altKey": "5156150",
     "saleDate": "2026-07-13",
     "recordMonth": "202607",
     "price": 615000,
+    "sqft": 3155,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523608031021",
+    "altKey": "3256328",
     "saleDate": "2026-07-14",
     "recordMonth": "202607",
     "price": 152000,
+    "sqft": 1237,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "52350400013B",
+    "altKey": "4556711",
     "saleDate": "2026-07-16",
     "recordMonth": "202607",
     "price": 430000,
+    "sqft": 1921,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523608041301",
-    "saleDate": "2026-07-17",
-    "recordMonth": "202607",
-    "price": 180000,
-    "type": "CONDOMINIUM"
-  },
-  {
-    "parcel": "523609000740",
+    "altKey": "3257448",
     "saleDate": "2026-07-17",
     "recordMonth": "202607",
     "price": 510000,
+    "sqft": 3361,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523616000110",
+    "altKey": "4093265",
+    "saleDate": "2026-07-17",
+    "recordMonth": "202607",
+    "price": 180000,
+    "sqft": 1237,
+    "type": "CONDOMINIUM"
+  },
+  {
+    "altKey": "4731407",
     "saleDate": "2026-07-21",
     "recordMonth": "202607",
     "price": 256000,
+    "sqft": 1455,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "52350400040B",
+    "altKey": "4558136",
     "saleDate": "2026-07-24",
     "recordMonth": "202608",
     "price": 222500,
+    "sqft": 1769,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "5235072A3020",
+    "altKey": "5202551",
     "saleDate": "2026-07-28",
     "recordMonth": "202608",
     "price": 220500,
+    "sqft": 1070,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "523610170060",
+    "altKey": "3259238",
     "saleDate": "2026-07-31",
     "recordMonth": "202608",
     "price": 227500,
+    "sqft": 1520,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523610230060",
+    "altKey": "3259556",
     "saleDate": "2026-08-06",
     "recordMonth": "202608",
     "price": 265000,
+    "sqft": 1520,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "52350400041B",
+    "altKey": "4558152",
     "saleDate": "2026-08-10",
     "recordMonth": "202608",
     "price": 302500,
+    "sqft": 2006,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523616001590",
+    "altKey": "4733086",
     "saleDate": "2026-08-14",
     "recordMonth": "202608",
     "price": 224000,
+    "sqft": 1327,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523607000940",
+    "altKey": "3255127",
     "saleDate": "2026-09-16",
     "recordMonth": "202609",
     "price": 337500,
+    "sqft": 2056,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523608031401",
+    "altKey": "3256603",
     "saleDate": "2026-09-21",
     "recordMonth": "202609",
     "price": 172000,
+    "sqft": 1237,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "620103000950",
+    "altKey": "5156966",
     "saleDate": "2026-09-22",
     "recordMonth": "202609",
     "price": 423300,
+    "sqft": 2592,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523612000880",
+    "altKey": "3261640",
     "saleDate": "2026-09-25",
     "recordMonth": "202610",
     "price": 249000,
+    "sqft": 1780,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "5235071A1010",
+    "altKey": "5150399",
     "saleDate": "2026-09-30",
     "recordMonth": "202611",
     "price": 230000,
+    "sqft": 1833,
     "type": "CONDOMINIUM"
   },
   {
-    "parcel": "5235072A4000",
-    "saleDate": "2026-10-08",
-    "recordMonth": "202610",
-    "price": 279000,
-    "type": "CONDOMINIUM"
-  },
-  {
-    "parcel": "523604000440",
+    "altKey": "3252861",
     "saleDate": "2026-10-08",
     "recordMonth": "202610",
     "price": 280000,
+    "sqft": 2086,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523609001560",
+    "altKey": "3258266",
     "saleDate": "2026-10-08",
     "recordMonth": "202610",
     "price": 599000,
+    "sqft": 3524,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "52350400082B",
+    "altKey": "5202739",
+    "saleDate": "2026-10-08",
+    "recordMonth": "202610",
+    "price": 279000,
+    "sqft": 1869,
+    "type": "CONDOMINIUM"
+  },
+  {
+    "altKey": "4558969",
     "saleDate": "2026-10-15",
     "recordMonth": "202610",
     "price": 350500,
+    "sqft": 2176,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523607000770",
+    "altKey": "3254953",
     "saleDate": "2026-10-19",
     "recordMonth": "202610",
     "price": 285000,
+    "sqft": 1650,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523618000030",
+    "altKey": "5149676",
     "saleDate": "2026-10-19",
     "recordMonth": "202610",
     "price": 332500,
+    "sqft": 1658,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523604001130",
+    "altKey": "3253558",
     "saleDate": "2026-10-21",
     "recordMonth": "202610",
     "price": 265000,
+    "sqft": 1440,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523609000040",
+    "altKey": "3256751",
     "saleDate": "2026-10-22",
     "recordMonth": "202611",
     "price": 370500,
+    "sqft": 3056,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523609000810",
+    "altKey": "3257511",
     "saleDate": "2026-10-27",
     "recordMonth": "202610",
     "price": 520000,
+    "sqft": 2648,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "620103000560",
+    "altKey": "5156419",
     "saleDate": "2026-10-27",
     "recordMonth": "202611",
     "price": 525000,
+    "sqft": 2673,
     "type": "SINGLE FAMILY"
   },
   {
-    "parcel": "523510000230",
+    "altKey": "5712915",
     "saleDate": "2026-10-29",
     "recordMonth": "202611",
     "price": 395000,
+    "sqft": 2038,
     "type": "SINGLE FAMILY"
   }
 ]
