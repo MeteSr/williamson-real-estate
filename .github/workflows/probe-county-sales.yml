@@ -7,8 +7,4 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          curl -sSL -A 'Mozilla/5.0' -o p.html 'https://vcpa.vcgov.org/download/sales/?taxdist=all&month=202610'
-          grep -n '<script' p.html | tail -5
-          awk '/<\/table>/{f=1} f' p.html | grep -v '^\s*$' | head -150
-          curl -sSL -A 'Mozilla/5.0' https://vcpa.vcgov.org/assets/js/main.js | grep -n -i -B3 -A25 'sales\|exportCSV' | head -120
+      - run: curl -sSL -A 'Mozilla/5.0' 'https://vcpa.vcgov.org/assets/js/download/sales.js?v=8'
