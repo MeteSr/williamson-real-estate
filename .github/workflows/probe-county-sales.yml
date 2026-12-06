@@ -7,4 +7,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -sSL -A 'Mozilla/5.0' 'https://vcpa.vcgov.org/assets/js/download/sales.js?v=8'
+      - run: |
+          for m in 202611 202610 202609; do
+            curl -sS -A 'Mozilla/5.0' -H 'Accept: text/csv' -X POST https://vcpa.vcgov.org/api/download/sales-extract-export \
+              --data-urlencode taxdist=all --data-urlencode salemonth=$m --data-urlencode filter=1 -o s$m.csv -w "$m %{http_code} %{size_download}\n"
+            head -2 s$m.csv
+            grep -c . s$m.csv
+          done
+          cat s2026*.csv | grep '32119' | sort -t, -k7 | head -300
