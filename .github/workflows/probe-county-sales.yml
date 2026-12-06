@@ -9,18 +9,6 @@ jobs:
     steps:
       - run: |
           curl -sSL -A 'Mozilla/5.0' -o p.html 'https://vcpa.vcgov.org/download/sales/?taxdist=all&month=202610'
-          sed -n '400,$p' p.html | grep -n -m5 -i '<tr' 
-          sed -n '400,$p' p.html | grep -i -A12 -m3 '<tr' | head -60
-          python3 - <<'PY'
-          import re,html
-          s=open('p.html',encoding='utf-8',errors='replace').read()
-          rows=re.findall(r'<tr[^>]*>(.*?)</tr>',s,re.S)
-          print('rows',len(rows))
-          out=[]
-          for r in rows:
-              cells=[html.unescape(re.sub('<[^>]+>','',c)).strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',r,re.S)]
-              if cells and (cells[-1]=='32119' or 'Zip' in cells): out.append(cells)
-          print('32119 rows',len(out)-1)
-          for c in out[:400]: print(' | '.join(c))
-          i=s.find('function exportCSV'); print(s[i:i+1500])
-          PY
+          grep -n '<script' p.html | tail -5
+          awk '/<\/table>/{f=1} f' p.html | grep -v '^\s*$' | head -150
+          curl -sSL -A 'Mozilla/5.0' https://vcpa.vcgov.org/assets/js/main.js | grep -n -i -B3 -A25 'sales\|exportCSV' | head -120
