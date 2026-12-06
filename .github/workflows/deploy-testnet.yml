@@ -21,6 +21,9 @@ jobs:
       - name: Install dependencies & build
         run: npm ci && npm run build
 
+      - name: Check custom domain files are in the build
+        run: ./scripts/check-domain-files.sh out
+
       - name: Install icp-cli
         run: npm install -g @icp-sdk/icp-cli
 

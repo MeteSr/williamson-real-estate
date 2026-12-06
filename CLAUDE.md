@@ -33,3 +33,7 @@ This repo contains **two separate frontends**. Always edit `src/`, never `fronte
 ## Market data
 
 All stats live in `src/lib/marketData.ts` — the single source of truth. Changing values there automatically updates both the MarketSnapshot section and the Hero calculator default. Source: Redfin neighborhood page for Pelican Bay, Daytona Beach FL 32119.
+
+## Custom domain (don't delete these)
+
+`www.sellingpelicanbay.com` only works if the deployed site contains `public/.well-known/ic-domains` and `public/.ic-assets.json5`. Without them the Internet Computer can't renew the domain's certificate and the domain goes down. Both deploy workflows run `scripts/check-domain-files.sh` and fail if they are missing, and `domain-health.yml` checks the live domain daily.
