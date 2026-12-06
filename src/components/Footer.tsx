@@ -25,7 +25,7 @@ export default function Footer() {
             <h4 className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-4">Quick Links</h4>
             <ul className="space-y-2.5">
               {['Sell Your Home', 'Buy a Home', 'Savings Calculator', 'Contact Us'].map(l => (
-                <li key={l}><a href="#contact" className="text-white/70 hover:text-white text-sm transition-colors">{l}</a></li>
+                <li key={l}><a href="/#contact" className="text-white/70 hover:text-white text-sm transition-colors">{l}</a></li>
               ))}
             </ul>
           </div>
@@ -43,9 +43,12 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-white/40 text-xs">© 2026 Williamson Real Estate, LLC. Licensed Real Estate Broker · Florida.</p>
-          <div className="flex items-center gap-1.5 text-white/40 text-xs">
-            <span>⊙</span>
-            <span>Equal Housing Opportunity</span>
+          <div className="flex items-center gap-4 text-white/40 text-xs">
+            <a href="/privacy/" className="hover:text-white transition-colors">Privacy Policy</a>
+            <div className="flex items-center gap-1.5">
+              <span>⊙</span>
+              <span>Equal Housing Opportunity</span>
+            </div>
           </div>
         </div>
       </div>

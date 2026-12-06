@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { attributionText, trackLead } from '@/lib/tracking'
 
 const EMAIL_WORKER_URL = 'https://homegentic-email-relay.homegentic.workers.dev/send'
 const PREFILL_MSG = 'Based on the savings calculator, I see that I can save up to 58% on the listing fee by listing with Williamson Real Estate. Please contact me so that we can go over the details.'
@@ -47,7 +48,8 @@ export default function Contact() {
     if (Object.keys(e).length) return
 
     setStatus('sending')
-    const msgPayload = message.trim() || null
+    const via = attributionText()
+    const msgPayload = [message.trim(), via && `Came from: ${via}`].filter(Boolean).join('\n\n') || null
 
     try {
       const res = await fetch(EMAIL_WORKER_URL, {
@@ -57,6 +59,7 @@ export default function Contact() {
       })
       if (!res.ok) throw new Error()
       setStatus('sent')
+      trackLead('contact')
       setName(''); setPhone(''); setEmail(''); setMessage('')
     } catch {
       setStatus('error')
