@@ -1,0 +1,52 @@
+name: Update market data
+
+# Daily refresh of the Pelican Bay market stats. When the numbers change it opens
+# (or updates) a pull request for review; nothing is deployed until it is merged.
+on:
+  schedule:
+    - cron: '17 11 * * *' # 6:17 AM Eastern (EST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-market-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: bot/market-data
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest figures
+        run: node scripts/update-market-data.mjs
+
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/lib; then
+            echo "No change in market data."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/lib/marketData.ts src/lib/pelicanBaySales.json
+          git commit -m "chore: update Pelican Bay market data"
+          git push --force origin "$BRANCH"
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh pr create --head "$BRANCH" --base main \
+              --title "Update Pelican Bay market data" \
+              --body "Automated daily refresh from Volusia County Property Appraiser sale records (Pelican Bay parcels) and Realtor.com Economic Research (zip 32119). Review the diff of src/lib/marketData.ts, merge to deploy to testnet, then run Deploy Mainnet."
+          fi
