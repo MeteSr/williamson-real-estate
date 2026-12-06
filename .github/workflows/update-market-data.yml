@@ -48,5 +48,5 @@ jobs:
           if [ "$open" = "0" ]; then
             gh pr create --head "$BRANCH" --base main \
               --title "Update Pelican Bay market data" \
-              --body "Automated daily refresh from Volusia County Property Appraiser sale records (Pelican Bay parcels) and Realtor.com Economic Research (zip 32119). Review the diff of src/lib/marketData.ts, merge to deploy to testnet, then run Deploy Mainnet."
+              --body "Automated daily refresh from Volusia County Property Appraiser sale records for parcels inside the Pelican Bay boundary (data/pelican-bay-boundary.geojson). Review the diff of src/lib/marketData.ts; merging to main deploys it."
           fi
