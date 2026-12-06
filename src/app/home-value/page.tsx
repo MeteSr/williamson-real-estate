@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import SimpleHeader from '@/components/SimpleHeader'
 import HomeValueForm from '@/components/HomeValueForm'
+import SavingsCalculator from '@/components/SavingsCalculator'
 import Footer from '@/components/Footer'
 import { MARKET } from '@/lib/marketData'
 
@@ -20,7 +21,7 @@ const fmt = (n: number) => `$${Math.round(n / 1000)}K`
 
 const points = [
   'Based on recent Pelican Bay sales, not a zip-wide estimate',
-  'Prepared by a managing broker with an office in Pelican Bay',
+  'Prepared by a managing broker who lives and works in Pelican Bay',
   'Delivered within one business day, with no obligation to list',
 ]
 
@@ -28,7 +29,8 @@ export default function HomeValuePage() {
   return (
     <>
       <SimpleHeader />
-      <main className="bg-navy">
+      <main>
+        <div className="bg-navy">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-start">
           <div className="text-white">
             <p className="text-cream text-xs font-semibold tracking-widest uppercase mb-3">Pelican Bay · Daytona Beach</p>
@@ -58,8 +60,33 @@ export default function HomeValuePage() {
               Pelican Bay sales, {MARKET.salesPeriod}. Source: Volusia County Property Appraiser.
             </p>
           </div>
-          <HomeValueForm />
+          <div id="home-value-form" className="scroll-mt-6">
+            <HomeValueForm />
+          </div>
         </section>
+        </div>
+      <section className="bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-teal text-xs font-semibold tracking-widest uppercase mb-3">Selling Calculator</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-5">
+              See how much more you keep when you sell with us
+            </h2>
+            <p className="text-gray-600 text-lg mb-4">
+              Most agents charge a 3% listing fee. Williamson Real Estate charges 1.25%, with the same full-service
+              marketing and negotiation.
+            </p>
+            <p className="text-gray-600 text-lg">
+              Move the slider to your home&apos;s likely price. It starts at the Pelican Bay median sale price.
+            </p>
+          </div>
+          <SavingsCalculator
+            defaultPrice={MARKET.medianSalePrice}
+            ctaHref="#home-value-form"
+            ctaLabel="Get My Free Home Value →"
+          />
+        </div>
+      </section>
       </main>
       <Footer />
     </>
