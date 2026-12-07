@@ -59,7 +59,7 @@ export default function MarketSnapshot() {
               <p className="text-white font-bold text-lg">Ready to see what your home is worth?</p>
               <p className="text-white/60 text-sm mt-0.5">Get a free, no-obligation home valuation.</p>
             </div>
-            <a href="#contact" className="btn btn-sm btn-primary shrink-0 border border-white">Get My Home Value</a>
+            <a href="/home-value/" className="btn btn-sm btn-primary shrink-0 border border-white">Get My Home Value</a>
           </div>
 
         </div>
