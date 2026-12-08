@@ -19,7 +19,7 @@ export default function FinalCTA() {
               Join other Pelican Bay homeowners who've trusted Williamson Real Estate for a smarter, more profitable sale.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="#contact" className="btn btn-primary">Get Home Value</a>
+              <a href="/home-value/" className="btn btn-primary">Get Home Value</a>
               <a href="#contact" className="btn btn-cta">Schedule Consultation</a>
             </div>
           </motion.div>
