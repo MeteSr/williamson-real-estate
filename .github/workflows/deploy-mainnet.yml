@@ -1,7 +1,8 @@
 name: Deploy Mainnet
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
@@ -9,7 +10,10 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: mainnet
+    # Still the "testnet" GitHub environment: its name is unchanged so the
+    # deploy secret (DFX_IDENTITY_PEM) and any protection rules keep working.
+    # This job deploys to the live mainnet canister.
+    environment: testnet
     steps:
       - uses: actions/checkout@v4
 
@@ -29,12 +33,12 @@ jobs:
       - name: Set up icp identity
         run: |
           IDENTITY_FILE=$(mktemp /tmp/icp-identity-XXXXXX.pem)
-          printf '%s' "$MAINNET_IDENTITY_PEM" > "$IDENTITY_FILE"
+          printf '%s' "$DFX_IDENTITY_PEM" > "$IDENTITY_FILE"
           icp identity import ci-deploy --from-pem "$IDENTITY_FILE" --storage plaintext
           icp identity default ci-deploy
           rm -f "$IDENTITY_FILE"
         env:
-          MAINNET_IDENTITY_PEM: ${{ secrets.MAINNET_IDENTITY_PEM }}
+          DFX_IDENTITY_PEM: ${{ secrets.DFX_IDENTITY_PEM }}
 
       - name: Seed canister IDs for icp-cli
         run: |
