@@ -65,7 +65,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <SavingsCalculator defaultPrice={MARKET.medianListPrice} ctaHref="#contact" />
+          <SavingsCalculator defaultPrice={MARKET.medianSalePrice} ctaHref="#contact" />
         </motion.div>
       </div>
     </section>
