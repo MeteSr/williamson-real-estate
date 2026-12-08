@@ -438,5 +438,29 @@
     "price": 395000,
     "sqft": 2038,
     "type": "SINGLE FAMILY"
+  },
+  {
+    "altKey": "4731628",
+    "saleDate": "2026-11-13",
+    "recordMonth": "202611",
+    "price": 230000,
+    "sqft": 1335,
+    "type": "SINGLE FAMILY"
+  },
+  {
+    "altKey": "4731822",
+    "saleDate": "2026-11-17",
+    "recordMonth": "202611",
+    "price": 222000,
+    "sqft": 1557,
+    "type": "SINGLE FAMILY"
+  },
+  {
+    "altKey": "4732683",
+    "saleDate": "2026-11-17",
+    "recordMonth": "202611",
+    "price": 170000,
+    "sqft": 1700,
+    "type": "SINGLE FAMILY"
   }
 ]
