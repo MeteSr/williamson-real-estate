@@ -11,8 +11,7 @@ This repo contains **two separate frontends**. Always edit `src/`, never `fronte
 
 ## Deployment
 
-- **Testnet** auto-deploys on every push to `main` via GitHub Actions
-- **Mainnet** deploys via manual `workflow_dispatch`
+- **Deploy Mainnet** (`.github/workflows/deploy-mainnet.yml`) auto-deploys to the live mainnet asset canister on every push to `main`. There is no separate testnet.
 - Pipeline: `npm run build` (Next.js → `out/`) → `icp deploy assets`
 - Assets canister serves from `out/`, which comes from `src/`
 
