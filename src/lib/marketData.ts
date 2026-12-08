@@ -2,10 +2,10 @@
 // Sales: Volusia County Property Appraiser public sale records, Pelican Bay parcels only.
 // Listings: Realtor.com Economic Research, monthly inventory for zip 32119 (all of the zip, not only Pelican Bay).
 export const MARKET = {
-  activeListings:     171,
-  medianListPrice:    245000,
+  activeListings:     167,
+  medianListPrice:    249225,
   medianDaysOnMarket: 80,
-  listingsMonth:      'Oct 2026',
+  listingsMonth:      'Nov 2026',
   listingsArea:       'Zip 32119',
   medianSalePrice:    279500,
   salesCount:         40,
