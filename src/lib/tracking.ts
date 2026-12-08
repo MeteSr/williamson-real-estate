@@ -9,7 +9,7 @@
 //   GOOGLE_ADS_LEAD_LABEL  the conversion label of the "Lead form" conversion        e.g. 'AbC-D_efG-h12_34-567'
 //   META_PIXEL_ID       Meta Events Manager → Data sources → Pixel ID                 e.g. '1234567890123456'
 export const TRACKING = {
-  GA4_ID:                process.env.NEXT_PUBLIC_GA4_ID                ?? '',
+  GA4_ID:                process.env.NEXT_PUBLIC_GA4_ID                ?? 'G-FFBW6KCYBG',
   GOOGLE_ADS_ID:         process.env.NEXT_PUBLIC_GOOGLE_ADS_ID         ?? '',
   GOOGLE_ADS_LEAD_LABEL: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? '',
   META_PIXEL_ID:         process.env.NEXT_PUBLIC_META_PIXEL_ID         ?? '',
