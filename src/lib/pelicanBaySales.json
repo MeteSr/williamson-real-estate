@@ -462,5 +462,13 @@
     "price": 170000,
     "sqft": 1700,
     "type": "SINGLE FAMILY"
+  },
+  {
+    "altKey": "3253515",
+    "saleDate": "2026-12-04",
+    "recordMonth": "202612",
+    "price": 289000,
+    "sqft": 2086,
+    "type": "SINGLE FAMILY"
   }
 ]
