@@ -2,12 +2,12 @@
 // Volusia County Property Appraiser public sale records for parcels inside the
 // Pelican Bay boundary (data/pelican-bay-boundary.geojson).
 export const MARKET = {
-  medianSalePrice:    265000,
-  medianPricePerSqft: 159,
-  salesCount:         43,
+  medianSalePrice:    282500,
+  medianPricePerSqft: 160,
+  salesCount:         36,
   lowSalePrice:       152000,
   highSalePrice:      615000,
   yoyChangePct:       null as number | null,
-  salesPeriod:        'Jun 2026 – Nov 2026',
-  asOf:               'Nov 2026',
+  salesPeriod:        'Jul 2026 – Dec 2026',
+  asOf:               'Dec 2026',
 } as const
